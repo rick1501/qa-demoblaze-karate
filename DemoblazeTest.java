@@ -10,7 +10,6 @@ class DemoblazeTest {
 
     @Test
     void ejecutarPruebasApi() {
-        // Un solo hilo: los escenarios comparten el usuario creado en el primero.
         Results results = Runner.path("classpath:demoblaze").parallel(1);
         assertEquals(0, results.getFailCount(), results.getErrorMessages());
     }
