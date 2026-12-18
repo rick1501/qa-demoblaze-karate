@@ -6,7 +6,8 @@ function fn() {
   var encode = function (s) {
     return Base64.getEncoder().encodeToString(new JString(s).getBytes('UTF-8'));
   };
-  var ts = java.lang.System.currentTimeMillis();
+  var System = Java.type('java.lang.System');
+  var ts = System.currentTimeMillis();
   return {
     username: 'qa_ricardo_' + ts,
     unknownUser: 'no_existe_' + ts,

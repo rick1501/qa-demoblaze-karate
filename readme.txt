@@ -23,7 +23,7 @@ PASOS DE EJECUCION
 ESTRUCTURA
 - src/test/java/demoblaze/demoblaze.feature  -> escenarios de prueba (Gherkin)
 - src/test/java/demoblaze/creds.js           -> genera usuario unico y codifica passwords en Base64
-- src/test/java/demoblaze/DemoblazeRunner.java -> runner JUnit 5
+- src/test/java/demoblaze/DemoblazeTest.java -> runner JUnit 5
 - pom.xml                                    -> dependencias (karate-junit5 1.4.1)
 - conclusiones.txt                           -> hallazgos y conclusiones
 
