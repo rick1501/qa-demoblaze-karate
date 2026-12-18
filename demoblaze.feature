@@ -11,7 +11,6 @@ Feature: Demoblaze API - Signup y Login
     Then status 200
     * print 'ENTRADA:', request
     * print 'SALIDA:', response
-    # Exito: cuerpo vacio, sin errorMessage
     * assert !(response && response.errorMessage)
 
   Scenario: 2. Intentar crear un usuario ya existente
