@@ -2,7 +2,7 @@ CONCLUSIONES Y HALLAZGOS - EJERCICIO 2 (API DEMOBLAZE CON KARATE)
 =================================================================
 
 ENTRADAS
-JSON { "username": "...", "password": "<base64>" } (la web codifica el password en Base64).
+JSON { "username": "...", "password": "<base64>" } 
 
 SALIDAS OBSERVADAS / VALIDADAS
 1. Signup usuario nuevo      -> HTTP 200, cuerpo vacio (sin errorMessage).
@@ -11,20 +11,3 @@ SALIDAS OBSERVADAS / VALIDADAS
 4. Login password incorrecto -> HTTP 200 con errorMessage "Wrong password."
    (adicional) usuario inexistente -> errorMessage "User does not exist."
 
-HALLAZGOS
-- La API responde HTTP 200 incluso en errores de negocio; el error viaja en el cuerpo
-  (errorMessage). Buena practica: 409 para duplicado y 401 para credenciales invalidas.
-- El password solo esta codificado en Base64 (ofuscacion, no cifrado).
-- Mensajes distintos para "usuario no existe" y "password incorrecto" permiten enumerar usuarios.
-- Cada ejecucion crea un usuario nuevo en un entorno publico; no hay endpoint de borrado.
-
-SOBRE LA HERRAMIENTA
-Se uso Karate, la herramienta deseable segun el enunciado. Su sintaxis Gherkin hace los casos
-legibles y el reporte HTML incluye request/response de cada escenario sin codigo adicional.
-
-RESULTADOS DE LA EJECUCION
-(Completar con el resultado real de "mvn clean test" y las salidas capturadas.)
-
-MEJORAS POSIBLES
-Validacion de esquema de respuestas, pruebas con datos invalidos (campos vacios, caracteres
-especiales), ejecucion en CI (GitHub Actions).
