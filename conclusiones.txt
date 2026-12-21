@@ -15,8 +15,7 @@ HALLAZGOS
   mayusculas por CSS (text-transform). Por eso la validacion no distingue mayusculas.
 - Evidencia generada: screenshot de la confirmacion, video/trace en fallos, reporte HTML.
 
-RESULTADOS DE LA EJECUCION
-(Completar con el resultado real de "npm test".)
+
 
 MEJORAS POSIBLES
 Page Objects, datos parametrizados, ejecucion en CI (GitHub Actions), pruebas negativas
