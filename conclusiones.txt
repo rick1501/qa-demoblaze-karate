@@ -1,4 +1,4 @@
-CONCLUSIONES Y HALLAZGOS - EJERCICIO 2 (API DEMOBLAZE CON KARATE)
+ EJERCICIO 2 (API DEMOBLAZE CON KARATE)
 =================================================================
 
 ENTRADAS
