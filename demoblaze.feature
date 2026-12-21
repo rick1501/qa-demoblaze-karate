@@ -1,50 +1,55 @@
-Feature: Demoblaze API - Signup y Login
+Feature: Signup y login de demoblaze
 
   Background:
     * url 'https://api.demoblaze.com'
-    * def creds = callonce read('classpath:demoblaze/creds.js')
+    * def datos = callonce read('classpath:demoblaze/datos.js')
 
-  Scenario: 1. Crear un nuevo usuario en signup
+  Scenario: Signup con usuario nuevo
+    * def body = { username: '#(datos.username)', password: '#(datos.password)' }
     Given path 'signup'
-    And request { username: '#(creds.username)', password: '#(creds.password)' }
+    And request body
     When method post
     Then status 200
-    * print 'ENTRADA:', request
-    * print 'SALIDA:', response
+    * print 'entrada:', body
+    * print 'salida:', response
     * assert !(response && response.errorMessage)
 
-  Scenario: 2. Intentar crear un usuario ya existente
+  Scenario: Signup con usuario que ya existe
+    * def body = { username: '#(datos.username)', password: '#(datos.password)' }
     Given path 'signup'
-    And request { username: '#(creds.username)', password: '#(creds.password)' }
+    And request body
     When method post
     Then status 200
-    * print 'ENTRADA:', request
-    * print 'SALIDA:', response
+    * print 'entrada:', body
+    * print 'salida:', response
     And match response.errorMessage contains 'already exist'
 
-  Scenario: 3. Login con usuario y password correctos
+  Scenario: Login correcto
+    * def body = { username: '#(datos.username)', password: '#(datos.password)' }
     Given path 'login'
-    And request { username: '#(creds.username)', password: '#(creds.password)' }
+    And request body
     When method post
     Then status 200
-    * print 'ENTRADA:', request
-    * print 'SALIDA:', response
+    * print 'entrada:', body
+    * print 'salida:', response
     And match response contains 'Auth_token'
 
-  Scenario: 4. Login con password incorrecto
+  Scenario: Login con password incorrecto
+    * def body = { username: '#(datos.username)', password: '#(datos.passwordMalo)' }
     Given path 'login'
-    And request { username: '#(creds.username)', password: '#(creds.wrongPassword)' }
+    And request body
     When method post
     Then status 200
-    * print 'ENTRADA:', request
-    * print 'SALIDA:', response
+    * print 'entrada:', body
+    * print 'salida:', response
     And match response.errorMessage contains 'Wrong password'
 
-  Scenario: 5. Login con usuario inexistente (adicional)
+  Scenario: Login con usuario que no existe
+    * def body = { username: '#(datos.inexistente)', password: '#(datos.password)' }
     Given path 'login'
-    And request { username: '#(creds.unknownUser)', password: '#(creds.password)' }
+    And request body
     When method post
     Then status 200
-    * print 'ENTRADA:', request
-    * print 'SALIDA:', response
+    * print 'entrada:', body
+    * print 'salida:', response
     And match response.errorMessage contains 'does not exist'
